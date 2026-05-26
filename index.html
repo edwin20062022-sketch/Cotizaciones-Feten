@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cotizador PDF</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="editor-panel">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Cotizador</p>
+            <h1>Nueva cotización</h1>
+          </div>
+          <div class="actions">
+            <button class="secondary-button" id="resetQuote" type="button">Restaurar</button>
+            <button class="primary-button" id="downloadPdf" type="button">Descargar PDF</button>
+          </div>
+        </header>
+
+        <form id="quoteForm" class="quote-form">
+          <section>
+            <h2>Cliente</h2>
+            <div class="grid two">
+              <label>Fecha <input name="date" type="date"></label>
+              <label>Folio <input name="folio" type="text"></label>
+            </div>
+            <label>Atención a <input name="attention" type="text"></label>
+            <label>Empresa <input name="company" type="text"></label>
+          </section>
+
+          <section>
+            <div class="section-head">
+              <h2>Servicios</h2>
+              <button class="secondary-button" id="addSection" type="button">+ Servicio</button>
+            </div>
+            <div id="sectionsEditor" class="sections-editor"></div>
+          </section>
+
+          <section>
+            <h2>Notas globales</h2>
+            <label>Notas de servicio <textarea name="notes" rows="7"></textarea></label>
+            <label>Restricciones <textarea name="restrictions" rows="5"></textarea></label>
+          </section>
+
+          <section>
+            <h2>Contacto</h2>
+            <label>Dirección <input name="address" type="text"></label>
+            <div class="grid two">
+              <label>Teléfono <input name="phone" type="text"></label>
+              <label>Correo <input name="email" type="email"></label>
+            </div>
+          </section>
+        </form>
+      </section>
+
+      <section class="preview-panel">
+        <header class="preview-topbar">
+          <div>
+            <p class="eyebrow">Vista previa</p>
+            <h2 id="pageCountLabel">Hoja tamaño carta</h2>
+          </div>
+          <div class="total-chip">
+            <span>Total</span>
+            <strong data-preview="total">$0.00</strong>
+          </div>
+        </header>
+
+        <div id="previewPages" class="preview-pages"></div>
+      </section>
+    </main>
+
+    <!-- Librerías para exportar el HTML tal como se ve -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="app.js?v=20260526-contact-defaults"></script>
+  </body>
+</html>
